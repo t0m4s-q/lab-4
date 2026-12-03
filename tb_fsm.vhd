@@ -127,11 +127,12 @@ begin
         reset_tb <= '1';
         wait until rising_edge(clk_tb);
         wait for 2 ns;
-        reset_tb <= '0';
-        
+       
         assert (LED0_tb = '1' and LED1_tb = '0' and LED2_tb = '0')
             report "Error Caso 6: Reset desde ACEPTADO debe volver a ESPERA"
             severity error;
+				reset_tb <= '0';
+        
 
         -- =========================================================================
         -- CASO 7: Reset prioritario desde estado RECHAZADO
@@ -145,12 +146,12 @@ begin
         reset_tb <= '1';
         wait until rising_edge(clk_tb);
         wait for 2 ns;
-        reset_tb <= '0';
+        
         
         assert (LED0_tb = '1' and LED1_tb = '0' and LED2_tb = '0')
             report "Error Caso 7: Reset desde RECHAZADO debe volver a ESPERA"
             severity error;
-
+			reset_tb <= '0';
         report "--- HITO 4: Todas las verificaciones de la FSM pasaron exitosamente ---";
         wait;
     end process;

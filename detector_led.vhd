@@ -18,8 +18,8 @@ architecture comportamiento of detector_led is
     signal led0_reg  : std_logic := '0';
 begin
 
-    -- Inversión de polaridad: KEY1 presionado ('0') pasa a ser '1'
-    key_inv <= not key_sync;
+    
+    key_inv <=  key_sync;
 
     process(clk)
     begin
